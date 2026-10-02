@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
     <style>
         *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
-        :root{--bg:#17212b;--bg2:#1e2b37;--bg3:#242f3d;--hover:#2b3b4a;--text:#fff;--gray:#8e9cae;--accent:#2b5278;--accentH:#3a6d99;--border:#0f1b26;--msgIn:#182533;--msgOut:#2b5278;--red:#e74c3c;--green:#2ecc71;--online:#2ecc71;--story:#2ecc71;--storySeen:#8e9cae;--channel:#e74c3c;--group:#3498db;--zoro:#ffd700;--rustore:#6c5ce7;--yandex:#FC3F1D}
+        :root{--bg:#17212b;--bg2:#1e2b37;--bg3:#242f3d;--hover:#2b3b4a;--text:#fff;--gray:#8e9cae;--accent:#2b5278;--accentH:#3a6d99;--border:#0f1b26;--msgIn:#182533;--msgOut:#2b5278;--red:#e74c3c;--green:#2ecc71;--online:#2ecc71;--story:#2ecc71;--storySeen:#8e9cae;--channel:#e74c3c;--group:#3498db;--zoro:#ffd700;--rustore:#6c5ce7;--yandex:#FC3F1D;--mvtid:#0a0a0c}
         .material-symbols-rounded{font-variation-settings:'FILL'0,'wght'400,'GRAD'0,'opsz'24;user-select:none}
         html,body{height:100%;overflow:hidden}body{background:var(--bg);color:var(--text)}
         #app{height:100vh;display:flex;flex-direction:column}
@@ -22,7 +22,15 @@
         .auth-links a{color:var(--accent);text-decoration:none;font-size:14px;cursor:pointer;font-weight:500}
         .btn-yandex{background:var(--yandex);color:#fff;border:none;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:14px;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer;margin-bottom:16px;transition:.2s}
         .btn-yandex:hover{background:#e03517}
-        .btn-google-disabled{background:var(--bg3);color:var(--gray);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:14px;border-radius:12px;font-size:15px;cursor:not-allowed;margin-bottom:16px;opacity:.55}
+        .mvtid-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 14px 24px; font-family: 'Inter', system-ui, sans-serif;
+            font-size: 13px; font-weight: 800; letter-spacing: 2px;
+            text-transform: uppercase; border-radius: 12px; text-decoration: none;
+            cursor: pointer; transition: all .2s; border: none; width: 100%; margin-bottom: 16px;
+        }
+        .mvtid-btn.bs-2 { background: #0a0a0c; color: #fff; border: 1px solid rgba(255,255,255,.15); }
+        .mvtid-btn:hover { transform: translateY(-2px); }
         .divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--gray);font-size:13px}
         .divider-line{flex:1;height:1px;background:var(--border)}
         .checkbox-row{display:flex;align-items:center;gap:10px;margin:12px 0;text-align:left}
@@ -159,12 +167,8 @@
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M13.5 2C8.25 2 4 6.25 4 11.5c0 3.18 1.56 6 3.97 7.73L6.5 22l3.12-1.56C10.7 20.8 12.07 21 13.5 21 18.75 21 23 16.75 23 11.5S18.75 2 13.5 2zm-1.2 14.4h-2.1v-5.1l-1.8 5.1H6.9l-1.8-5.1v5.1H3V8.4h2.4l2.1 6 2.1-6H12v8.4h.3z"/></svg>
                         <span id="yandex-btn-text">Войти через Яндекс ID</span>
                     </button>
-                    <!-- Google — неактивная -->
-                    <div class="btn-google-disabled">
-                        <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#757575" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#757575" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#757575" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#757575" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-                        <span style="flex:1;text-align:left">Google</span>
-                        <span class="material-symbols-rounded" style="font-size:16px">block</span>
-                    </div>
+                    <!-- MVTID — кнопка входа -->
+                    <button id="mvtid-login-btn" class="mvtid-btn bs-2"><span id="mvtid-btn-text">Войти через MVTID</span></button>
                     <div class="divider"><span class="divider-line"></span><span id="divider-text">или по email</span><span class="divider-line"></span></div>
                     <input type="text" id="login-username" placeholder="Email" class="auth-input">
                     <input type="password" id="login-password" placeholder="Пароль" class="auth-input">
@@ -233,9 +237,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
     <script>
     /* ============================================================
-       COLLAPS CHAT — FULL FIXED CLIENT
-       Fixes: XSS, Memory Leaks, Performance, Yandex OAuth,
-              No stars, PC client disabled, Safe DOM
+       COLLAPS CHAT — FIXED: Yandex redirect_uri + MVTID (uid/email/name)
     ============================================================ */
 
     // ── CONFIG ──────────────────────────────────────────────
@@ -250,7 +252,18 @@
             appId: "1:1013158224179:web:c4a052ca2e86034de59e46"
         },
         cloudinary: { cloudName: 'qik0zmv8', uploadPreset: 'collaps_chat' },
-        yandex: { clientId: '6b6156b1e0f443f2b34d71a67cf205e8' },
+        yandex: {
+            clientId: '6b6156b1e0f443f2b34d71a67cf205e8',
+            // ВАЖНО: оставь '' — тогда Яндекс использует Callback URL из настроек
+            // приложения (oauth.yandex.ru). Либо впиши сюда ТОЧНУЮ строку из
+            // "Callback URLs" (с протоколом и путём, напр. 'https://domain/index.html').
+            redirectUri: ''
+        },
+        mvtid: {
+            url: 'https://mvtid.ru/',
+            clientId: 'mvtid_16db6460ec813379',
+            expectedOrigin: 'https://mvtid.ru'
+        },
         defaultAvatar: 'https://ui-avatars.com/api/?name=User&background=2b5278&color=fff&size=256',
         maxFileSize: 100 * 1024 * 1024,
         banCheckInterval: 10000
@@ -264,7 +277,7 @@
         activeTab: 'chats', unreadCounts: {}, notificationsEnabled: true,
         messagesUnsub: null, chatsUnsub: null, storiesUnsub: null, annUnsub: null,
         viewedUserId: null, isSending: false, storyTimer: null,
-        yandexToken: null
+        yandexToken: null, mvtidPopup: null, mvtidDone: false, mvtidWatchdog: null
     };
 
     firebase.initializeApp(CONFIG.firebase);
@@ -274,6 +287,7 @@
     const LANG = {
         ru: {
             authSubtitle:'Безопасный мессенджер',yandexBtnText:'Войти через Яндекс ID',
+            mvtidBtnText:'Войти через MVTID',
             dividerText:'или по email',loginBtnText:'Войти',registerLinkText:'Создать аккаунт',
             registerBtnText:'Создать аккаунт',loginLinkText:'Войти',
             ageLabel:'Мне <strong>13 лет или больше</strong>',
@@ -307,12 +321,19 @@
             loadHistory:'Моя история',noStories:'Нет историй',published:'Опубликовано!',
             hours24:'24 часа',nothingFound:'Ничего не найдено',publicChannel:'Публичный канал',
             publicGroup:'Публичная группа',languageChanged:'Язык изменён',
-            languageTitle:'Выберите язык',russian:'🇷🇺 Русский',english:'🇬🇧 English',
+            languageTitle:'Выбере язык',russian:'🇷🇺 Русский',english:'🇬 English',
             created:'Создано',yandexLoginOk:'Вход через Яндекс выполнен!',
-            yandexError:'Ошибка входа через Яндекс'
+            yandexError:'Ошибка входа через Яндекс',
+            mvtidLoginOk:'Вход через MVTID выполнен!',
+            mvtidError:'Ошибка входа через MVTID',
+            mvtidPopupBlocked:'Разрешите всплывающие окна',
+            mvtidAuthDenied:'Авторизация отклонена',
+            mvtidNoEvent:'MVTID: окно закрылось без ответа',
+            mvtidCheckDomain:'Проверь домен и HTTPS в панели mvtid.ru/apps — он должен совпадать с адресом сайта'
         },
         en: {
             authSubtitle:'Secure messenger',yandexBtnText:'Sign in with Yandex ID',
+            mvtidBtnText:'Sign in with MVTID',
             dividerText:'or email',loginBtnText:'Sign In',registerLinkText:'Create account',
             registerBtnText:'Create Account',loginLinkText:'Sign In',
             ageLabel:'I am <strong>13 years or older</strong>',
@@ -346,9 +367,15 @@
             loadHistory:'My Story',noStories:'No stories',published:'Published!',
             hours24:'24 hours',nothingFound:'Nothing found',publicChannel:'Public Channel',
             publicGroup:'Public Group',languageChanged:'Language changed',
-            languageTitle:'Select Language',russian:'🇷 Русский',english:'🇧 English',
+            languageTitle:'Select Language',russian:'🇷🇺 Русский',english:'🇬 English',
             created:'Created',yandexLoginOk:'Signed in with Yandex!',
-            yandexError:'Yandex sign-in error'
+            yandexError:'Yandex sign-in error',
+            mvtidLoginOk:'Signed in with MVTID!',
+            mvtidError:'MVTID sign-in error',
+            mvtidPopupBlocked:'Please allow popups',
+            mvtidAuthDenied:'Authentication denied',
+            mvtidNoEvent:'MVTID: popup closed without response',
+            mvtidCheckDomain:'Check domain & HTTPS in mvtid.ru/apps panel — it must match this site'
         }
     };
 
@@ -358,7 +385,7 @@
     function applyLang(){
         const m={
             'auth-subtitle':'authSubtitle','yandex-btn-text':'yandexBtnText',
-            'divider-text':'dividerText','login-btn-text':'loginBtnText',
+            'mvtid-btn-text':'mvtidBtnText','divider-text':'dividerText','login-btn-text':'loginBtnText',
             'register-link-text':'registerLinkText','register-btn-text':'registerBtnText',
             'login-link-text':'loginLinkText','privacy-link-text':'privacyLinkText',
             'mirrors-link-text':'mirrorsLinkText','tab-chats':'tabChats',
@@ -378,7 +405,7 @@
         const si=document.getElementById('search-input');if(si)si.placeholder=t('searchPlaceholder');
         const mi=document.getElementById('message-input');if(mi)mi.placeholder=t('messagePlaceholder');
         const lv=document.getElementById('set-language-value');
-        if(lv)lv.textContent=curLang==='ru'?'🇷🇺 Русский':'🇬 English';
+        if(lv)lv.textContent=curLang==='ru'?'🇷 Русский':'🇧 English';
     }
 
     function changeLang(l){
@@ -436,7 +463,7 @@
         const n=document.createElement('div');n.className='notification '+type;
         n.innerHTML='<span class="material-symbols-rounded">'+(icons[type]||icons.info)+'</span><div><div style="font-weight:600;font-size:14px">'+eh(title)+'</div>'+(text?'<div style="font-size:12px;color:var(--gray)">'+eh(text)+'</div>':'')+'</div>';
         c.appendChild(n);requestAnimationFrame(()=>n.classList.add('show'));
-        setTimeout(()=>{n.classList.remove('show');setTimeout(()=>n.remove(),300);},4000);
+        setTimeout(()=>{n.classList.remove('show');setTimeout(()=>n.remove(),300);},6000);
     }
     function sm({title,content,confirmText='OK',cancelText='Cancel',onConfirm,onCancel,customHtml}){
         const mc=document.getElementById('modal-content');
@@ -467,10 +494,12 @@
         }catch(e){nt(t('error'),e.message,'error');}
     }
 
-    // ── YANDEX OAUTH ────────────────────────────────────────
+    // ── YANDEX OAUTH (FIXED: redirect_uri) ──────────────────
     function yandexLogin(){
-        const redirectUri=encodeURIComponent(window.location.origin+window.location.pathname);
-        const url='https://oauth.yandex.ru/authorize?response_type=token&client_id='+CONFIG.yandex.clientId+'&redirect_uri='+redirectUri;
+        // Если redirectUri не задан — параметр НЕ отправляется, и Яндекс
+        // использует Callback URL из настроек приложения → ошибки 400 нет.
+        let url='https://oauth.yandex.ru/authorize?response_type=token&client_id='+encodeURIComponent(CONFIG.yandex.clientId);
+        if(CONFIG.yandex.redirectUri) url+='&redirect_uri='+encodeURIComponent(CONFIG.yandex.redirectUri);
         window.location.href=url;
     }
 
@@ -480,73 +509,160 @@
         const params=new URLSearchParams(hash);
         const token=params.get('access_token');
         if(!token)return false;
-        // Clean URL
         window.history.replaceState({},document.title,window.location.pathname);
         S.yandexToken=token;
-        // Fetch user info from Yandex
-        fetch('https://login.yandex.ru/info?format=json&oauth_token='+token)
+        fetch('https://login.yandex.ru/info?format=json&oauth_token='+encodeURIComponent(token))
             .then(r=>r.json())
             .then(async(info)=>{
                 if(!info.id){nt(t('yandexError'),'','error');return;}
-                // Use Yandex ID as Firebase custom token workaround:
-                // Sign in with email derived from Yandex, or create anonymous + link
-                const yandexEmail=(info.default_email||info.login+'@yandex.ru');
+                const yandexEmail=(info.default_email||info.login+'@yandex.ru').toLowerCase();
                 const yandexName=info.display_name||info.real_name||info.login||'Yandex User';
                 const yandexAvatar=info.default_avatar_id
                     ?'https://avatars.yandex.net/get-yapic/'+info.default_avatar_id+'/islands-200'
                     :CONFIG.defaultAvatar;
-
-                // Try to find existing user by yandexId in our DB
-                const usersSnap=await db.ref('users').orderByChild('yandexId').equalTo(String(info.id)).limitToFirst(1).get();
-                let uid=null;
-                if(usersSnap.exists()){
-                    uid=Object.keys(usersSnap.val())[0];
-                    // Sign in anonymously then we'll use the existing profile
-                    const cred=await auth.signInAnonymously();
-                    // Actually we need proper auth. Let's use email/password approach:
-                    // Store yandex token and use signInWithCustomToken alternative
-                    // Simplest: sign in with a deterministic email
-                    try{
-                        await auth.signInWithEmailAndPassword(yandexEmail,'yandex_'+info.id+'_pass');
-                    }catch(e){
-                        if(e.code==='auth/user-not-found'||e.code==='auth/invalid-credential'){
-                            const r=await auth.createUserWithEmailAndPassword(yandexEmail,'yandex_'+info.id+'_pass');
-                            uid=r.user.uid;
+                const pass='yandex_'+info.id+'_pass';
+                try{
+                    // Сначала пробуем войти: аккаунт мог быть создан ранее
+                    await auth.signInWithEmailAndPassword(yandexEmail,pass);
+                    nt(t('yandexLoginOk'),'','success');
+                }catch(e){
+                    if(e.code==='auth/user-not-found'||e.code==='auth/invalid-credential'){
+                        try{
+                            const r=await auth.createUserWithEmailAndPassword(yandexEmail,pass);
+                            const uid=r.user.uid;
                             await db.ref('users/'+uid).set({
-                                id:uid,username:yandexName,searchUsername:yandexEmail.split('@')[0].replace(/[^a-zA-Z0-9_]/g,'')+'_'+Math.floor(Math.random()*1000),
-                                email:yandexEmail,yandexId:String(info.id),grant:false,checkReal:false,special:false,ban:false,
+                                id:uid,username:yandexName,
+                                searchUsername:yandexEmail.split('@')[0].replace(/[^a-zA-Z0-9_]/g,'')+'_'+Math.floor(Math.random()*1000),
+                                email:yandexEmail,yandexId:String(info.id),
+                                grant:false,checkReal:false,special:false,ban:false,
                                 bio:'Привет!',avatar:yandexAvatar,
                                 privacySettings:{inviteMe:'everyone',findMe:'everyone'},
                                 createdAt:Date.now(),lastSeen:Date.now(),online:true
                             });
                             await r.user.updateProfile({displayName:yandexName,photoURL:yandexAvatar});
-                        }else{nt(t('yandexError'),e.message,'error');return;}
-                    }
-                }else{
-                    // New Yandex user
-                    try{
-                        const r=await auth.createUserWithEmailAndPassword(yandexEmail,'yandex_'+info.id+'_pass');
-                        uid=r.user.uid;
-                        await db.ref('users/'+uid).set({
-                            id:uid,username:yandexName,searchUsername:yandexEmail.split('@')[0].replace(/[^a-zA-Z0-9_]/g,'')+'_'+Math.floor(Math.random()*1000),
-                            email:yandexEmail,yandexId:String(info.id),grant:false,checkReal:false,special:false,ban:false,
-                            bio:'Привет!',avatar:yandexAvatar,
-                            privacySettings:{inviteMe:'everyone',findMe:'everyone'},
-                            createdAt:Date.now(),lastSeen:Date.now(),online:true
-                        });
-                        await r.user.updateProfile({displayName:yandexName,photoURL:yandexAvatar});
-                    }catch(e){
-                        if(e.code==='auth/email-already-in-use'){
-                            try{await auth.signInWithEmailAndPassword(yandexEmail,'yandex_'+info.id+'_pass');}
-                            catch(e2){nt(t('yandexError'),e2.message,'error');return;}
-                        }else{nt(t('yandexError'),e.message,'error');return;}
-                    }
+                            nt(t('yandexLoginOk'),'','success');
+                        }catch(e2){
+                            if(e2.code==='auth/email-already-in-use'){
+                                // email занят обычной регистрацией — честная ошибка
+                                nt(t('yandexError'),t('emailTaken'),'error');
+                            }else nt(t('yandexError'),e2.message,'error');
+                        }
+                    }else nt(t('yandexError'),e.message,'error');
                 }
-                nt(t('yandexLoginOk'),'','success');
             })
             .catch(e=>{nt(t('yandexError'),e.message,'error');});
         return true;
     }
+
+    // ── MVTID OAUTH (FIXED по доке mvtid.ru/docs) ───────────
+    // В postMessage приходят поля: type, clientId, uid, email, name, fullName, authTime
+    function mvtidLogin(){
+        const w = 460, h = 620;
+        const left = (screen.width - w) / 2;
+        const top = (screen.height - h) / 2;
+        S.mvtidDone = false;
+        S.mvtidPopup = window.open(
+            CONFIG.mvtid.url + "?client_id=" + encodeURIComponent(CONFIG.mvtid.clientId),
+            "mvtid_auth",
+            "width=" + w + ",height=" + h + ",left=" + left + ",top=" + top
+        );
+        if (!S.mvtidPopup) { nt(t('mvtidPopupBlocked'),'', 'error'); return; }
+        startMvtidWatchdog();
+    }
+
+    function startMvtidWatchdog(){
+        if(S.mvtidWatchdog)clearInterval(S.mvtidWatchdog);
+        const t0=Date.now();
+        S.mvtidWatchdog=setInterval(()=>{
+            if(!S.mvtidPopup){clearInterval(S.mvtidWatchdog);S.mvtidWatchdog=null;return;}
+            if(S.mvtidPopup.closed){
+                clearInterval(S.mvtidWatchdog);S.mvtidWatchdog=null;S.mvtidPopup=null;
+                if(!S.mvtidDone && Date.now()-t0>2000){
+                    nt(t('mvtidNoEvent'), t('mvtidCheckDomain'), 'warning');
+                    console.warn('[MVTID] popup closed without mvtid:auth event. Проверь домен/HTTPS в панели mvtid.ru/apps');
+                }
+            }
+        },500);
+    }
+
+    async function handleMvtidAuth(data){
+        S.mvtidDone = true;
+        if(S.mvtidWatchdog){clearInterval(S.mvtidWatchdog);S.mvtidWatchdog=null;}
+        if(S.mvtidPopup && !S.mvtidPopup.closed) S.mvtidPopup.close();
+        console.log('[MVTID] auth payload:', data);
+
+        const uid = data && (data.uid || data.userId || data.id);
+        if(!uid){ nt(t('mvtidError'),'no uid in payload','error'); console.error('[MVTID] no uid', data); return; }
+
+        const realEmail = (data.email || '').toLowerCase();
+        const authEmail = realEmail || ('mvtid_' + uid + '@mvtid.local');
+        const name = data.name || data.fullName || authEmail.split('@')[0];
+        const pass = 'mvtid_' + uid + '_pass';
+
+        try{
+            const snap = await db.ref('users').orderByChild('mvtidId').equalTo(String(uid)).limitToFirst(1).get();
+            if(snap.exists()){
+                // Уже есть в нашей БД — входим (email мог быть сохранён любой из двух форм)
+                const rec = Object.values(snap.val())[0];
+                try{ await auth.signInWithEmailAndPassword(rec.email || authEmail, pass); }
+                catch(e1){
+                    if(rec.email && rec.email !== authEmail){ await auth.signInWithEmailAndPassword(authEmail, pass); }
+                    else throw e1;
+                }
+                // освежим email из MVTID, если у нас он был заглушкой
+                if(rec.email !== realEmail && realEmail){
+                    await db.ref('users/'+rec.id).update({email:realEmail}).catch(()=>{});
+                }
+            }else{
+                // Новый пользователь MVTID
+                try{
+                    const r = await auth.createUserWithEmailAndPassword(authEmail, pass);
+                    const uidF = r.user.uid;
+                    await db.ref('users/'+uidF).set({
+                        id:uidF, username:name,
+                        searchUsername:(realEmail?realEmail.split('@')[0]:'mvtid_'+String(uid).slice(-6)).replace(/[^a-zA-Z0-9_]/g,'')+'_'+Math.floor(Math.random()*1000),
+                        email:realEmail, mvtidId:String(uid),
+                        grant:false, checkReal:false, special:false, ban:false,
+                        bio:'Привет!', avatar:CONFIG.defaultAvatar,
+                        privacySettings:{inviteMe:'everyone',findMe:'everyone'},
+                        createdAt:Date.now(), lastSeen:Date.now(), online:true
+                    });
+                    await r.user.updateProfile({displayName:name});
+                }catch(e){
+                    if(e.code==='auth/email-already-in-use'){
+                        await auth.signInWithEmailAndPassword(authEmail, pass);
+                    }else throw e;
+                }
+            }
+            nt(t('mvtidLoginOk'),'','success');
+        }catch(e){
+            nt(t('mvtidError'), e.message||'', 'error');
+            console.error('[MVTID] login failed', e);
+        }
+    }
+
+    function handleMvtidDenied(){
+        S.mvtidDone = true;
+        if(S.mvtidWatchdog){clearInterval(S.mvtidWatchdog);S.mvtidWatchdog=null;}
+        if(S.mvtidPopup && !S.mvtidPopup.closed) S.mvtidPopup.close();
+        nt(t('mvtidAuthDenied'), '', 'warning');
+    }
+
+    // Приём postMessage из попапа MVTID (форма payload по доке: uid/email/name/fullName/authTime)
+    window.addEventListener("message", (e) => {
+        if (e.origin !== CONFIG.mvtid.expectedOrigin) return;
+        let d = e.data;
+        if (typeof d === 'string') { try { d = JSON.parse(d); } catch(_) { return; } }
+        if (!d || typeof d !== 'object') return;
+        console.log('[MVTID] message from popup:', d);
+        const cid = d.clientId || d.client_id;
+        if (cid && cid !== CONFIG.mvtid.clientId) return;
+        if (d.type === "mvtid:auth-denied" || d.type === "auth-denied") { handleMvtidDenied(); return; }
+        if (d.type === "mvtid:auth" || (d.uid && (d.type === undefined || d.type === 'auth'))) { handleMvtidAuth(d); return; }
+    });
+
+    // Мост на случай, если где-то встроен оригинальный сниппет кнопки с CustomEvent
+    document.addEventListener("mvtid:auth", (e) => { if(e.detail) handleMvtidAuth(e.detail); });
 
     // ── ANNOUNCEMENTS ───────────────────────────────────────
     function loadAnn(){
@@ -582,7 +698,6 @@
         const c=document.getElementById('stories-container');if(!c)return;
         const contacts=contactIds();contacts.add(S.currentUserId);
         const f=document.createDocumentFragment();
-        // My story
         const my=document.createElement('div');my.className='story-item';my.id='my-story-item';
         my.innerHTML='<div class="story-avatar my-story"></div><div class="story-name">'+t('loadHistory')+'</div>';
         safeBg(my.querySelector('.story-avatar'),S.currentUser?.avatar);
@@ -600,7 +715,6 @@
             inp.click();
         });
         f.appendChild(my);
-        // Others
         const byUser={};
         Object.values(S.allStories).forEach(s=>{
             if(!s.expiresAt||s.expiresAt<Date.now()||!contacts.has(s.userId))return;
@@ -933,7 +1047,6 @@
     }
 
     // ── AUTH ───────────────────────────────────────────────
-    // Check Yandex callback on load
     const isYandexCallback=checkYandexCallback();
 
     auth.onAuthStateChanged(async(user)=>{
@@ -964,6 +1077,7 @@
         if(S.messagesUnsub)S.messagesUnsub();if(S.chatsUnsub)S.chatsUnsub();
         if(S.storiesUnsub)S.storiesUnsub();if(S.annUnsub)S.annUnsub();
         if(banTmr)clearInterval(banTmr);
+        if(S.mvtidWatchdog)clearInterval(S.mvtidWatchdog);
         S.messagesUnsub=S.chatsUnsub=S.storiesUnsub=S.annUnsub=null;
         S.currentUser=S.currentUserId=S.currentChat=S.currentChatId=null;
     }
@@ -977,10 +1091,9 @@
     }
 
     // ── EVENT LISTENERS ─────────────────────────────────────
-    // Yandex
     document.getElementById('yandex-login-btn').addEventListener('click',yandexLogin);
+    document.getElementById('mvtid-login-btn').addEventListener('click',mvtidLogin);
 
-    // Email/Password
     document.getElementById('login-btn').addEventListener('click',async()=>{
         const e=document.getElementById('login-username').value.trim(),p=document.getElementById('login-password').value.trim();
         if(!e||!p){nt(t('fillFields'),'','error');return;}
@@ -1010,7 +1123,6 @@
     document.getElementById('show-register').addEventListener('click',e=>{e.preventDefault();document.getElementById('login-form').style.display='none';document.getElementById('register-form').style.display='block';});
     document.getElementById('show-login').addEventListener('click',e=>{e.preventDefault();document.getElementById('register-form').style.display='none';document.getElementById('login-form').style.display='block';});
 
-    // Chat
     document.getElementById('send-btn').addEventListener('click',()=>sendMsg(document.getElementById('message-input').value));
     document.getElementById('message-input').addEventListener('keypress',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg(e.target.value);}});
     function showSidebar(){document.getElementById('chat-area').classList.remove('active');document.getElementById('profile-screen').classList.add('hidden');document.getElementById('settings-screen').classList.add('hidden');document.getElementById('chats-sidebar').classList.add('active');}
@@ -1028,7 +1140,6 @@
         setTimeout(()=>{document.getElementById('cr-ch')?.addEventListener('click',()=>{document.getElementById('modal-overlay').classList.add('hidden');createCG('channel');});document.getElementById('cr-gr')?.addEventListener('click',()=>{document.getElementById('modal-overlay').classList.add('hidden');createCG('group');});},100);
     });
 
-    // Settings
     document.getElementById('settings-edit-profile').addEventListener('click',()=>{
         if(!S.currentUser)return;
         sm({title:t('setEditProfile'),customHtml:'<label style="color:var(--gray);font-size:12px;display:block;margin-bottom:4px">Name</label><input class="modal-input" id="sn" value="'+eh(S.currentUser.username||'')+'"><label style="color:var(--gray);font-size:12px;display:block;margin-bottom:4px">Username</label><input class="modal-input" id="su" value="'+eh(S.currentUser.searchUsername||'')+'"><label style="color:var(--gray);font-size:12px;display:block;margin-bottom:4px">Bio</label><input class="modal-input" id="sb" value="'+eh(S.currentUser.bio||'')+'">',confirmText:t('save'),onConfirm:async()=>{
@@ -1049,10 +1160,9 @@
     });
     document.getElementById('settings-create-channel').addEventListener('click',()=>createCG('channel'));
     document.getElementById('settings-create-group').addEventListener('click',()=>createCG('group'));
-    // ПК клиент — НЕАКТИВЕН (pointer-events:none в CSS), обработчик не нужен
 
     document.getElementById('settings-language').addEventListener('click',()=>{
-        sm({title:t('languageTitle'),customHtml:'<div class="lang-switch" id="l-ru" style="margin-bottom:8px;'+(curLang==='ru'?'border:2px solid var(--accent)':'')+'"><span class="lang-flag">🇷🇺</span><span>'+t('russian')+'</span>'+(curLang==='ru'?'<span class="material-symbols-rounded" style="color:var(--green);margin-left:auto">check_circle</span>':'')+'</div><div class="lang-switch" id="l-en" style="'+(curLang==='en'?'border:2px solid var(--accent)':'')+'"><span class="lang-flag">🇬</span><span>'+t('english')+'</span>'+(curLang==='en'?'<span class="material-symbols-rounded" style="color:var(--green);margin-left:auto">check_circle</span>':'')+'</div>',confirmText:t('close'),cancelText:'',onConfirm:()=>{}});
+        sm({title:t('languageTitle'),customHtml:'<div class="lang-switch" id="l-ru" style="margin-bottom:8px;'+(curLang==='ru'?'border:2px solid var(--accent)':'')+'"><span class="lang-flag">🇷</span><span>'+t('russian')+'</span>'+(curLang==='ru'?'<span class="material-symbols-rounded" style="color:var(--green);margin-left:auto">check_circle</span>':'')+'</div><div class="lang-switch" id="l-en" style="'+(curLang==='en'?'border:2px solid var(--accent)':'')+'"><span class="lang-flag">🇬🇧</span><span>'+t('english')+'</span>'+(curLang==='en'?'<span class="material-symbols-rounded" style="color:var(--green);margin-left:auto">check_circle</span>':'')+'</div>',confirmText:t('close'),cancelText:'',onConfirm:()=>{}});
         setTimeout(()=>{document.getElementById('l-ru')?.addEventListener('click',()=>{document.getElementById('modal-overlay').classList.add('hidden');changeLang('ru');});document.getElementById('l-en')?.addEventListener('click',()=>{document.getElementById('modal-overlay').classList.add('hidden');changeLang('en');});},100);
     });
     document.getElementById('settings-announcements').addEventListener('click',()=>window.open('announcements.html','_blank'));
@@ -1070,7 +1180,6 @@
     document.getElementById('settings-delete').addEventListener('click',handleDelete);
     document.getElementById('delete-account-btn').addEventListener('click',handleDelete);
 
-    // Profile actions
     document.getElementById('profile-avatar').addEventListener('click',async()=>{
         if(!S.currentUser||!S.currentUserId)return;
         const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
@@ -1086,13 +1195,11 @@
     document.getElementById('chat-header-info').addEventListener('click',()=>{if(S.currentChat?.type==='private'&&S.currentChat.participants){const oid=Object.keys(S.currentChat.participants).find(id=>id!==S.currentUserId);if(oid)openProfile(oid);}});
     document.getElementById('chat-info-btn').addEventListener('click',chatInfo);
 
-    // File upload
     document.getElementById('file-upload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>CONFIG.maxFileSize){nt(t('tooLarge'),t('max100MB'),'error');return;}if(!f.type.startsWith('image/')&&!f.type.startsWith('video/')){nt(t('imagesOnly'),'','error');return;}sendMedia(f);e.target.value='';});
     const mc=document.getElementById('messages-container');
     mc.addEventListener('dragover',e=>e.preventDefault());
     mc.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f&&(f.type.startsWith('image/')||f.type.startsWith('video/'))){const inp=document.getElementById('file-upload');inp.files=e.dataTransfer.files;inp.dispatchEvent(new Event('change'));}});
 
-    // Mobile
     if(window.innerWidth<=768){document.getElementById('chat-area').classList.remove('active');document.getElementById('chats-sidebar').classList.add('active');}
 
     applyLang();
