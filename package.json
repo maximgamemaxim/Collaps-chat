@@ -1,0 +1,13 @@
+{
+  "name": "collaps-chat",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Collaps Chat static client. Sources in src/, built HTML in repo root.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node --check src/index.js && node --check src/bot.js && node --check src/mirrors.js"
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "5.12.4"
+  }
+}

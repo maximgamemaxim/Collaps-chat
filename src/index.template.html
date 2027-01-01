@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Collaps Chat</title>
+    <meta name="description" content="Collaps Chat — secure messenger">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
+        :root{--bg:#17212b;--bg2:#1e2b37;--bg3:#242f3d;--hover:#2b3b4a;--text:#fff;--gray:#8e9cae;--accent:#2b5278;--accentH:#3a6d99;--border:#0f1b26;--msgIn:#182533;--msgOut:#2b5278;--red:#e74c3c;--green:#2ecc71;--online:#2ecc71;--story:#2ecc71;--storySeen:#8e9cae;--channel:#e74c3c;--group:#3498db;--zoro:#ffd700;--rustore:#6c5ce7;--yandex:#FC3F1D;--mvtid:#0a0a0c}
+        .material-symbols-rounded{font-variation-settings:'FILL'0,'wght'400,'GRAD'0,'opsz'24;user-select:none}
+        html,body{height:100%;overflow:hidden}body{background:var(--bg);color:var(--text)}
+        #app{height:100vh;display:flex;flex-direction:column}
+        .auth-screen{height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);position:relative}
+        .auth-container{width:100%;max-width:400px;padding:40px 24px;text-align:center}
+        .auth-input{width:100%;padding:16px 20px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:16px;margin-bottom:16px}
+        .auth-input:focus{outline:none;border-color:var(--accent)}
+        .auth-btn{width:100%;padding:16px;background:var(--accent);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;margin:24px 0 16px;transition:.2s}
+        .auth-btn:hover{background:var(--accentH)}.auth-btn:disabled{opacity:.5;cursor:not-allowed}
+        .auth-links a{color:var(--accent);text-decoration:none;font-size:14px;cursor:pointer;font-weight:500}
+        .btn-yandex{background:var(--yandex);color:#fff;border:none;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:14px;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer;margin-bottom:16px;transition:.2s}
+        .btn-yandex:hover{background:#e03517}
+        .mvtid-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 14px 24px; font-family: 'Inter', system-ui, sans-serif;
+            font-size: 13px; font-weight: 800; letter-spacing: 2px;
+            text-transform: uppercase; border-radius: 12px; text-decoration: none;
+            cursor: pointer; transition: all .2s; border: none; width: 100%; margin-bottom: 16px;
+        }
+        .mvtid-btn.bs-2 { background: #0a0a0c; color: #fff; border: 1px solid rgba(255,255,255,.15); }
+        .mvtid-btn:hover { transform: translateY(-2px); }
+        .divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--gray);font-size:13px}
+        .divider-line{flex:1;height:1px;background:var(--border)}
+        .checkbox-row{display:flex;align-items:center;gap:10px;margin:12px 0;text-align:left}
+        .checkbox-row input[type=checkbox]{width:18px;height:18px;cursor:pointer;accent-color:var(--accent);flex-shrink:0}
+        .checkbox-row label{font-size:13px;color:var(--gray);cursor:pointer}
+        .checkbox-row label a{color:var(--accent);text-decoration:none;font-weight:500}
+        .auth-footer{position:absolute;bottom:0;left:0;right:0;padding:12px 20px;text-align:center;font-size:11px;color:var(--gray);background:var(--bg);z-index:1}
+        .auth-footer a{color:var(--accent);text-decoration:none;font-weight:500}
+        .auth-footer .mirrors-link{color:var(--gray);text-decoration:underline}
+        .main-screen{height:100vh;display:none;overflow:hidden;flex-direction:column}.main-screen.active{display:flex}
+        .main-content{display:flex;flex:1;overflow:hidden}
+        .chats-sidebar{width:360px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100%}
+        .chats-header{height:60px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-shrink:0}
+        .chats-title{font-size:20px;font-weight:700}.header-buttons{display:flex;gap:4px}
+        .icon-btn{background:transparent;border:none;color:var(--gray);cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .2s}
+        .icon-btn:hover{background:var(--hover);color:var(--text)}.icon-btn .material-symbols-rounded{font-size:22px}
+        .profile-bar{padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);flex-shrink:0}
+        .profile-bar:hover{background:var(--hover)}.profile-avatar{width:48px;height:48px;border-radius:50%;background-size:cover;background-position:center;background-color:var(--accent);flex-shrink:0;cursor:pointer}
+        .profile-name{font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+        .badge-round{display:inline-block;width:18px;height:18px;border-radius:50%;position:relative;flex-shrink:0;margin-left:3px;vertical-align:middle}
+        .badge-round::after{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:10px;font-weight:700}
+        .badge-grant{background:var(--green)}.badge-grant::after{content:'✓'}
+        .badge-isreal{background:#3498db}.badge-isreal::after{content:'✓'}
+        .badge{display:inline-block;padding:2px 7px;border-radius:6px;flex-shrink:0;font-size:9px;font-weight:700;letter-spacing:.3px;vertical-align:middle;margin-left:3px;color:#fff}
+        .badge-zoro{background:var(--zoro);color:#000}.badge-zoro::after{content:'ZORO'}
+        .badge-rustore{background:var(--rustore)}.badge-rustore::after{content:'RUSTORE'}
+        .badge-banned{background:var(--red)}.badge-banned::after{content:'BANNED'}
+        .badge-bot-label{background:#8e44ad;padding:2px 7px;border-radius:6px;font-size:9px;font-weight:700}.badge-bot-label::after{content:'BOT'}
+        .announcements-container{padding:0 16px 8px;border-bottom:1px solid var(--border);flex-shrink:0;max-height:200px;overflow-y:auto}
+        .announcement-item{background:var(--bg3);border-radius:12px;padding:12px;margin-top:8px;border-left:4px solid var(--accent);cursor:pointer}
+        .stories-container{padding:12px 16px;border-bottom:1px solid var(--border);overflow-x:auto;display:flex;gap:14px;flex-shrink:0}
+        .stories-container::-webkit-scrollbar{height:0}
+        .story-item{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;flex-shrink:0;min-width:64px}
+        .story-avatar{width:60px;height:60px;border-radius:50%;background-size:cover;background-position:center;background-color:var(--accent);border:3px solid var(--story);padding:2px}
+        .story-avatar.seen{border-color:var(--storySeen)}.story-avatar.my-story{border-color:var(--accent);position:relative}
+        .story-add-icon{position:absolute;bottom:-2px;right:-2px;width:24px;height:24px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center}
+        .story-add-icon .material-symbols-rounded{font-size:16px;color:#fff}
+        .story-name{font-size:11px;color:var(--gray);max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+        .story-viewer{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:5000;display:none;flex-direction:column}
+        .story-viewer.active{display:flex}.story-viewer-header{padding:16px;display:flex;align-items:center;gap:12px}
+        .story-viewer-avatar{width:36px;height:36px;border-radius:50%;background-size:cover}
+        .story-viewer-name{color:#fff;font-weight:600;font-size:15px}.story-viewer-time{color:#999;font-size:12px}
+        .story-viewer-close{margin-left:auto;background:transparent;border:none;color:#fff;cursor:pointer;padding:8px}
+        .story-viewer-content{flex:1;display:flex;align-items:center;justify-content:center}
+        .story-viewer-media{max-width:100%;max-height:80vh;object-fit:contain;border-radius:8px}
+        .story-progress{display:flex;gap:4px;padding:8px 16px}
+        .story-progress-bar{flex:1;height:3px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden}
+        .story-progress-fill{height:100%;background:#fff;width:0%}
+        .search-container{padding:12px 16px;background:var(--bg3);border-bottom:1px solid var(--border);flex-shrink:0}
+        .search-input{width:100%;padding:12px 16px;background:var(--bg2);border:none;border-radius:24px;color:var(--text);font-size:15px}
+        .search-input:focus{outline:none}
+        .search-results-container{flex:1;overflow-y:auto;display:none}.search-results-container.active{display:block}
+        .search-result-item{display:flex;align-items:center;padding:12px;background:var(--bg3);border-radius:12px;margin-bottom:8px;cursor:pointer}
+        .tabs-container{display:flex;padding:8px 16px;gap:4px;border-bottom:1px solid var(--border);flex-shrink:0}
+        .tab-btn{flex:1;padding:10px 8px;background:transparent;border:none;color:var(--gray);font-size:13px;font-weight:500;cursor:pointer;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:6px}
+        .tab-btn .material-symbols-rounded{font-size:18px}.tab-btn.active{background:var(--accent);color:#fff}
+        .chats-list-container{flex:1;overflow-y:auto}
+        .chat-item{display:flex;align-items:center;padding:12px 16px;cursor:pointer;transition:background .2s;border-bottom:1px solid var(--border)}
+        .chat-item:hover{background:var(--hover)}
+        .avatar-img{width:54px;height:54px;border-radius:50%;background-size:cover;background-position:center;background-color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .online-dot{position:absolute;bottom:2px;right:2px;width:12px;height:12px;border-radius:50%;background:var(--online);border:2px solid var(--bg2)}
+        .chat-type-badge{font-size:10px;padding:2px 6px;border-radius:8px;font-weight:600}
+        .chat-type-channel{background:var(--channel);color:#fff}.chat-type-group{background:var(--group);color:#fff}
+        .chat-area{flex:1;display:none;flex-direction:column;background:var(--bg)}.chat-area.active{display:flex}
+        .chat-header{height:60px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:8px;flex-shrink:0}
+        .chat-header-info{flex:1;display:flex;align-items:center;gap:12px;cursor:pointer;min-width:0}
+        .chat-avatar{width:40px;height:40px;border-radius:50%;background-size:cover;background-position:center;background-color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .chat-avatar .material-symbols-rounded{font-size:22px;color:#fff}
+        .chat-title{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .chat-subtitle{font-size:12px;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .messages-container{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:8px}
+        .message{display:flex;margin-bottom:8px}.message.outgoing{justify-content:flex-end}
+        .message-bubble{max-width:80%;padding:10px 14px;border-radius:18px;word-wrap:break-word}
+        .message.incoming .message-bubble{background:var(--msgIn)}.message.outgoing .message-bubble{background:var(--msgOut)}
+        .message-meta{font-size:11px;color:var(--gray);text-align:right;margin-top:4px}
+        .message-sender{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:2px}
+        .message-image{max-width:240px;max-height:320px;border-radius:12px;cursor:pointer;display:block}
+        .message-video{max-width:280px;max-height:360px;border-radius:12px;background:#000;display:block}
+        .message-text{white-space:pre-wrap;word-break:break-word;line-height:1.4}
+        .message-input-area{background:var(--bg2);border-top:1px solid var(--border);padding:8px 12px;flex-shrink:0;display:flex;align-items:center;gap:8px}
+        .input-wrapper{flex:1;background:var(--bg3);border-radius:24px;padding:0 16px}
+        .input-wrapper input{width:100%;background:transparent;border:none;padding:12px 0;color:var(--text);font-size:15px}
+        .send-btn{width:44px;height:44px;background:var(--accent);border:none;border-radius:50%;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+        .channel-locked{display:flex;align-items:center;justify-content:center;height:40px;background:var(--bg3);color:var(--gray);font-size:13px;border-top:1px solid var(--border)}
+        .profile-screen,.settings-screen{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:1000;overflow-y:auto;display:flex;flex-direction:column}
+        .profile-screen.hidden,.settings-screen.hidden{display:none}
+        .profile-header,.settings-header{height:60px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0}
+        .profile-content,.settings-content{padding:24px;flex:1}
+        .profile-avatar-large{width:120px;height:120px;border-radius:50%;background-size:cover;background-position:center;background-color:var(--accent);margin:0 auto 24px;cursor:pointer}
+        .tg-action-row{display:flex;gap:8px;margin-bottom:20px}
+        .tg-action-btn{flex:1;background:var(--bg2);border:none;border-radius:12px;padding:14px 8px;color:var(--accentH);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font-size:12px}
+        .tg-info-list{background:var(--bg2);border-radius:12px;overflow:hidden;margin-bottom:16px}
+        .tg-info-row{padding:14px 16px;border-bottom:1px solid var(--border)}.tg-info-row:last-child{border-bottom:none}
+        .tg-info-label{color:var(--gray);font-size:12px}.tg-info-value{font-size:15px;font-weight:500}
+        .profile-action-btn{width:100%;padding:16px;background:var(--accent);border:none;border-radius:12px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:12px}
+        .profile-action-btn.danger{background:var(--red)}
+        .settings-item{background:var(--bg2);border-radius:12px;padding:16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+        .settings-item:hover{background:var(--hover)}.settings-item-left{display:flex;align-items:center;gap:14px}
+        .notification-container{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+        .notification{background:var(--bg3);border-radius:12px;padding:12px 16px;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;align-items:center;gap:12px;max-width:380px;transform:translateY(-100%);opacity:0;transition:all .3s;pointer-events:auto;border-left:4px solid var(--accent)}
+        .notification.show{transform:translateY(0);opacity:1}.notification.success{border-left-color:var(--green)}.notification.error{border-left-color:var(--red)}
+        .modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px}
+        .modal-overlay.hidden{display:none}.modal-content{background:var(--bg2);border-radius:16px;max-width:420px;width:100%;max-height:80vh;overflow-y:auto}
+        .modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+        .modal-body{padding:20px}.modal-input{width:100%;padding:12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:15px;margin-bottom:10px}
+        .modal-footer{padding:16px 20px;border-top:1px solid var(--border);display:flex;gap:10px}
+        .modal-btn{flex:1;padding:12px;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer}.modal-btn.confirm{background:var(--accent);color:#fff}
+        .hidden{display:none!important}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        .main-footer{background:var(--bg2);border-top:1px solid var(--border);padding:8px 16px;text-align:center;font-size:11px;color:var(--gray);flex-shrink:0}
+        .main-footer a{color:var(--accent);text-decoration:none;font-weight:500}
+        .lang-switch{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg3);border-radius:8px;margin-top:8px;cursor:pointer}
+        .lang-switch span{font-size:14px;font-weight:500}
+        .lang-switch .lang-flag{font-size:18px}
+        @media(max-width:768px){.chats-sidebar{width:100%;position:absolute;z-index:10;display:none}.chats-sidebar.active{display:flex}.chat-area{width:100%;display:none}.chat-area.active{display:flex}#back-to-chats{display:flex!important}}
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div id="notification-container" class="notification-container"></div>
+        <div id="modal-overlay" class="modal-overlay hidden"><div class="modal-content" id="modal-content"></div></div>
+        <div id="story-viewer" class="story-viewer">
+            <div class="story-viewer-header"><div class="story-viewer-avatar" id="story-viewer-avatar"></div><div><div class="story-viewer-name" id="story-viewer-name"></div><div class="story-viewer-time" id="story-viewer-time"></div></div><button class="story-viewer-close" id="story-viewer-close"><span class="material-symbols-rounded">close</span></button></div>
+            <div class="story-progress" id="story-progress"></div><div class="story-viewer-content" id="story-viewer-content"></div>
+        </div>
+
+        <div id="auth-screen" class="auth-screen">
+            <div class="auth-container">
+                <span class="material-symbols-rounded" style="font-size:72px;color:var(--accent);margin-bottom:24px;display:block">chat</span>
+                <h1 style="font-size:32px;font-weight:700;margin-bottom:8px">Collaps Chat</h1>
+                <p style="color:var(--gray);margin-bottom:40px;font-size:14px" id="auth-subtitle">Безопасный мессенджер</p>
+                <div id="login-form">
+                    <!-- Яндекс ID — рабочая кнопка -->
+                    <button id="yandex-login-btn" class="btn-yandex">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M13.5 2C8.25 2 4 6.25 4 11.5c0 3.18 1.56 6 3.97 7.73L6.5 22l3.12-1.56C10.7 20.8 12.07 21 13.5 21 18.75 21 23 16.75 23 11.5S18.75 2 13.5 2zm-1.2 14.4h-2.1v-5.1l-1.8 5.1H6.9l-1.8-5.1v5.1H3V8.4h2.4l2.1 6 2.1-6H12v8.4h.3z"/></svg>
+                        <span id="yandex-btn-text">Войти через Яндекс ID</span>
+                    </button>
+                    <!-- MVTID — кнопка входа -->
+                    <button id="mvtid-login-btn" class="mvtid-btn bs-2"><span id="mvtid-btn-text">Войти через MVTID</span></button>
+                    <div class="divider"><span class="divider-line"></span><span id="divider-text">или по email</span><span class="divider-line"></span></div>
+                    <input type="text" id="login-username" placeholder="Email" class="auth-input">
+                    <input type="password" id="login-password" placeholder="Пароль" class="auth-input">
+                    <button id="login-btn" class="auth-btn"><span id="login-btn-text">Войти</span></button>
+                    <div class="auth-links"><a href="#" id="show-register"><span id="register-link-text">Создать аккаунт</span></a></div>
+                </div>
+                <div id="register-form" style="display:none">
+                    <input type="text" id="register-username" placeholder="Имя" class="auth-input">
+                    <input type="email" id="register-email" placeholder="Email" class="auth-input">
+                    <input type="password" id="register-password" placeholder="Пароль (мин. 6)" class="auth-input">
+                    <div class="checkbox-row"><input type="checkbox" id="age-checkbox"><label id="age-label">Мне <strong>13 лет или больше</strong></label></div>
+                    <div class="checkbox-row"><input type="checkbox" id="privacy-checkbox"><label id="privacy-label">Принимаю <a href="privacy.html" target="_blank">Политику конфиденциальности</a></label></div>
+                    <button id="register-btn" class="auth-btn" disabled><span id="register-btn-text">Создать аккаунт</span></button>
+                    <div class="auth-links"><a href="#" id="show-login"><span id="login-link-text">Войти</span></a></div>
+                </div>
+            </div>
+            <div class="auth-footer">© 2026 Collaps Chat | <a href="privacy.html" target="_blank" id="privacy-link-text">Политика конфиденциальности</a> | <a href="mirrors.html" class="mirrors-link" id="mirrors-link-text">Не работает?</a></div>
+        </div>
+
+        <div id="main-screen" class="main-screen">
+            <div class="main-content">
+                <div id="chats-sidebar" class="chats-sidebar active">
+                    <div class="chats-header"><div class="chats-title">Collaps Chat</div><div class="header-buttons"><button class="icon-btn" id="create-chat-btn"><span class="material-symbols-rounded">add_circle</span></button><button class="icon-btn" id="search-btn"><span class="material-symbols-rounded">search</span></button><button class="icon-btn" id="settings-menu-btn"><span class="material-symbols-rounded">settings</span></button></div></div>
+                    <div class="profile-bar"><div class="profile-avatar" id="user-avatar"></div><div style="flex:1;cursor:pointer" id="profile-click-area"><span class="profile-name" id="current-username">Загрузка...</span><br><span style="font-size:12px;color:var(--gray)" id="user-status-text">онлайн</span></div><button class="icon-btn" id="logout-btn"><span class="material-symbols-rounded">logout</span></button></div>
+                    <div class="announcements-container" id="announcements-container" style="display:none"></div>
+                    <div class="stories-container" id="stories-container"></div>
+                    <div class="search-container"><input type="text" id="search-input" placeholder="Поиск..." class="search-input"></div>
+                    <div class="tabs-container"><button class="tab-btn active" data-tab="chats"><span class="material-symbols-rounded">chat_bubble</span> <span id="tab-chats">Чаты</span></button><button class="tab-btn" data-tab="channels"><span class="material-symbols-rounded">campaign</span> <span id="tab-channels">Каналы</span></button><button class="tab-btn" data-tab="groups"><span class="material-symbols-rounded">groups</span> <span id="tab-groups">Группы</span></button></div>
+                    <div id="search-results-container" class="search-results-container"><div class="search-results-list" id="search-results-list" style="padding:8px"></div></div>
+                    <div id="chats-list-container" class="chats-list-container"><div id="chats-list"></div></div>
+                </div>
+
+                <div id="chat-area" class="chat-area">
+                    <div class="chat-header"><button class="icon-btn" id="back-to-chats"><span class="material-symbols-rounded">arrow_back</span></button><div class="chat-header-info" id="chat-header-info"><div class="chat-avatar" id="chat-avatar"><span class="material-symbols-rounded">person</span></div><div style="min-width:0;flex:1"><div class="chat-title" id="chat-title">Выберите чат</div><div class="chat-subtitle" id="chat-subtitle"></div></div></div><button class="icon-btn" id="chat-info-btn"><span class="material-symbols-rounded">info</span></button></div>
+                    <div class="messages-container" id="messages-container"></div>
+                    <div class="message-input-area" id="message-input-area" style="display:none"><label for="file-upload" class="icon-btn" style="cursor:pointer"><span class="material-symbols-rounded">attach_file</span></label><input type="file" id="file-upload" accept="image/*,video/*" style="display:none"><div class="input-wrapper"><input type="text" id="message-input" placeholder="Сообщение" autocomplete="off"></div><button class="send-btn" id="send-btn"><span class="material-symbols-rounded">send</span></button></div>
+                    <div class="channel-locked" id="channel-locked" style="display:none"><span id="channel-locked-text">Только админы могут писать в этот канал</span></div>
+                </div>
+            </div>
+            <div class="main-footer">© 2026 Collaps Chat | <a href="privacy.html" target="_blank" id="main-privacy-link">Политика конфиденциальности</a></div>
+        </div>
+
+        <div id="profile-screen" class="profile-screen hidden">
+            <div class="profile-header"><button class="icon-btn" id="back-from-profile"><span class="material-symbols-rounded">arrow_back</span></button><h3 id="profile-title">Профиль</h3><button class="icon-btn" id="edit-profile-btn"><span class="material-symbols-rounded">edit</span></button></div>
+            <div class="profile-content"><div class="profile-avatar-large" id="profile-avatar"></div><div style="text-align:center;font-size:22px;font-weight:700;margin-bottom:8px" id="profile-name"></div><div style="color:var(--gray);font-size:14px;text-align:center;margin-bottom:20px" id="profile-substatus"></div><div class="tg-action-row" id="tg-action-row"><button class="tg-action-btn" id="tg-act-message"><span class="material-symbols-rounded">chat_bubble</span> <span id="act-chat">Чат</span></button><button class="tg-action-btn" id="tg-act-mute"><span class="material-symbols-rounded">notifications</span> <span id="act-sound">Звук</span></button><button class="tg-action-btn" id="tg-act-more"><span class="material-symbols-rounded">more_horiz</span> <span id="act-more">Ещё</span></button></div><div class="tg-info-list" id="tg-info-list"></div><button class="profile-action-btn danger" id="delete-account-btn"><span class="material-symbols-rounded" style="font-size:18px;vertical-align:middle;margin-right:8px">delete_forever</span> <span id="delete-account-text">Удалить аккаунт</span></button></div>
+        </div>
+
+        <div id="settings-screen" class="settings-screen hidden">
+            <div class="settings-header"><button class="icon-btn" id="back-from-settings"><span class="material-symbols-rounded">arrow_back</span></button><h3 id="settings-title">Настройки</h3></div>
+            <div class="settings-content">
+                <div class="settings-item" id="settings-edit-profile"><div class="settings-item-left"><span class="material-symbols-rounded">edit</span><div><div class="settings-item-title" id="set-edit-profile">Редактировать профиль</div></div></div><span class="material-symbols-rounded">chevron_right</span></div>
+                <div class="settings-item" id="settings-privacy"><div class="settings-item-left"><span class="material-symbols-rounded">lock</span><div><div class="settings-item-title" id="set-privacy">Настройки приватности</div></div></div><span class="material-symbols-rounded">chevron_right</span></div>
+                <div class="settings-item" id="settings-create-channel"><div class="settings-item-left"><span class="material-symbols-rounded">campaign</span><div><div class="settings-item-title" id="set-create-channel">Создать канал</div></div></div><span class="material-symbols-rounded">chevron_right</span></div>
+                <div class="settings-item" id="settings-create-group"><div class="settings-item-left"><span class="material-symbols-rounded">groups</span><div><div class="settings-item-title" id="set-create-group">Создать группу</div></div></div><span class="material-symbols-rounded">chevron_right</span></div>
+                <div class="settings-item" id="settings-desktop" style="opacity:.45;pointer-events:none;cursor:not-allowed"><div class="settings-item-left"><span class="material-symbols-rounded">desktop_windows</span><div><div class="settings-item-title" id="set-desktop">ПК клиент</div><div style="font-size:11px;color:var(--gray);margin-top:2px">🔒 Скоро</div></div></div><span class="material-symbols-rounded" style="color:var(--gray)">lock</span></div>
+                <div class="settings-item" id="settings-language"><div class="settings-item-left"><span class="material-symbols-rounded">translate</span><div><div class="settings-item-title" id="set-language">Язык</div><div style="font-size:12px;color:var(--gray)" id="set-language-value">🇷🇺 Русский</div></div></div><span class="material-symbols-rounded">chevron_right</span></div>
+                <div class="settings-item" id="settings-announcements"><div class="settings-item-left"><span class="material-symbols-rounded">campaign</span><div><div class="settings-item-title" id="set-announcements">Объявления</div></div></div><span class="material-symbols-rounded">chevron_right</span></div>
+                <div class="settings-item" id="settings-support"><div class="settings-item-left"><span class="material-symbols-rounded">support_agent</span><div><div class="settings-item-title" id="set-support">Поддержка</div></div></div><span class="material-symbols-rounded">chevron_right</span></div>
+                <div class="settings-item" id="settings-delete" style="border-left:3px solid var(--red)"><div class="settings-item-left"><span class="material-symbols-rounded" style="color:var(--red)">warning</span><div><div class="settings-item-title" style="color:var(--red)" id="set-delete">Удалить аккаунт</div></div></div><span class="material-symbols-rounded">chevron_right</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <!-- INJECT_OBFUSCATED_JS -->
+</body>
+</html>

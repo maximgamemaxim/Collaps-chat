@@ -1,0 +1,108 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "grant": {
+          ".validate": "newData.val() === data.val() || (!data.exists() && newData.val() === false)"
+        },
+        "special": {
+          ".validate": "newData.val() === data.val() || (!data.exists() && newData.val() === false)"
+        },
+        "checkReal": {
+          ".validate": "newData.val() === data.val() || (!data.exists() && newData.val() === false)"
+        },
+        "ban": {
+          ".validate": "newData.val() === data.val() || (!data.exists() && newData.val() === false)"
+        },
+        "isBot": {
+          ".validate": "newData.val() === data.val() || (!data.exists() && !newData.val())"
+        },
+        "apiSecret": {
+          ".validate": "newData.val() === data.val() || !data.exists()"
+        }
+      }
+    },
+    "profiles": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        "id": {
+          ".validate": "newData.val() === $uid"
+        },
+        "username": {
+          ".validate": "newData.isString() && newData.val().length <= 64"
+        },
+        "bio": {
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 300)"
+        },
+        "ban": {
+          ".validate": "newData.val() === data.val() || (!data.exists() && newData.val() === false)"
+        },
+        "grant": {
+          ".validate": "newData.val() === data.val() || (!data.exists() && newData.val() === false)"
+        },
+        "checkReal": {
+          ".validate": "newData.val() === data.val() || (!data.exists() && newData.val() === false)"
+        },
+        "special": {
+          ".validate": "newData.val() === data.val() || (!data.exists() && newData.val() === false)"
+        }
+      }
+    },
+    "mvtidIndex": {
+      ".read": true,
+      "$mvid": {
+        ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+      }
+    },
+    "announcements": {
+      ".read": "auth != null",
+      ".write": false
+    },
+    "stories": {
+      ".read": "auth != null",
+      "$sid": {
+        ".write": "auth != null && (!data.exists() || data.child('userId').val() === auth.uid) && (!newData.exists() || newData.child('userId').val() === auth.uid)",
+        "viewers": {
+          "$vid": {
+            ".write": "auth != null && $vid === auth.uid"
+          }
+        }
+      }
+    },
+    "chats": {
+      ".read": false,
+      "$cid": {
+        ".read": "auth != null && (data.child('participants/' + auth.uid).exists() || data.child('privacy').val() === 'public')",
+        ".write": "auth != null && (!data.exists() || data.child('participants/' + auth.uid).exists() || data.child('type').val() !== 'private')",
+        "messages": {
+          "$mid": {
+            ".read": "auth != null && root.child('chats/' + $cid + '/participants/' + auth.uid).exists()",
+            ".write": "auth != null && !data.exists() && root.child('chats/' + $cid + '/participants/' + auth.uid).exists()",
+            "senderId": {
+              ".validate": "newData.val() === auth.uid"
+            },
+            "text": {
+              ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 4096)"
+            },
+            "timestamp": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        }
+      }
+    },
+    "chatIndex": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "bots": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}
